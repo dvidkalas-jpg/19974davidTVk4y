@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Kalas - Link in Bio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Phone Container */
+        .phone-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            height: 100vh;
+            max-height: 920px;
+            background-color: #111111;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+        }
+
+        /* Interior White Frame */
+        .inner-frame {
+            position: absolute;
+            top: 40px;
+            bottom: 40px;
+            left: 30px;
+            right: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Main Content Wrapper */
+        .content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* Profile Image */
+        .profile-wrapper {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .profile-img {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: #1a1a1a;
+        }
+
+        /* Typography Styles */
+        .name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.6rem;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .title {
+            font-size: 1.1rem;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 45px;
+            color: #b3b3b3;
+        }
+
+        /* Links Container */
+        .links-container {
+            width: 100%;
+            max-width: 320px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px; 
+        }
+
+        .btn-link {
+            display: block;
+            width: 100%;
+            padding: 16px 20px;
+            background-color: #000000;
+            color: #ffffff;
+            text-decoration: none;
+            text-align: center;
+            font-size: 1.15rem;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            border: 2px solid #ffffff;
+            border-radius: 0; 
+            transition: all 0.25s ease-in-out;
+            cursor: pointer;
+        }
+
+        .btn-link:hover, .btn-link:active {
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        /* --- Settings Panel UI --- */
+        .settings-toggle {
+            position: absolute;
+            top: 55px;
+            right: 45px;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10;
+            transition: color 0.2s;
+        }
+        .settings-toggle:hover {
+            color: #ffffff;
+        }
+
+        .settings-panel {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            height: 85%;
+            background: #1c1c1e;
+            z-index: 20;
+            padding: 25px 30px;
+            border-top: 1px solid #333;
+            transition: bottom 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow-y: auto; /* Allows scrolling inside settings if inputs overflow */
+        }
+
+        .settings-panel.open {
+            bottom: 0;
+        }
+
+        .settings-panel h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+
+        .settings-section-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: #ffbd59;
+            margin: 15px 0 10px 0;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            color: #aaa;
+        }
+
+        .link-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .link-row input:first-child {
+            flex: 1; /* Text field */
+        }
+        
+        .link-row input:last-child {
+            flex: 2; /* URL field */
+        }
+
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            background: #2c2c2e;
+            border: 1px solid #444;
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .form-group input[type="file"] {
+            display: block;
+            width: 100%;
+            padding: 4px 0;
+            color: #fff;
+            font-size: 0.9rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #fff;
+        }
+
+        .panel-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+            padding-bottom: 15px;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-save { background: #ffffff; color: #000; }
+        .btn-close { background: #3a3a3c; color: #fff; }
+
+        @media (min-width: 451px) {
+            body { background-color: #000000; }
+            .phone-container {
+                border: 1px solid #222222;
+                border-radius: 12px;
+                height: 88vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        <button class="settings-toggle" onclick="toggleSettings()" title="Edit Profile & Links">⚙</button>
+        
+        <div class="inner-frame"></div>
+
+        <div class="content">
+            <div class="profile-wrapper">
+                <img id="profileImage" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80" alt="Profile Portrait" class="profile-img">
+            </div>
+
+            <h1 id="profileName" class="name">David Kalas</h1>
+            <p id="profileTitle" class="title">TV</p>
+
+            <div class="links-container">
+                <a id="link1" href="#about" class="btn-link">About Me</a>
+                <a id="link2" href="#portfolio" class="btn-link">Portfolio</a>
+                <a id="link3" href="https://example.com" target="_blank" rel="noopener" class="btn-link">Website</a>
+                <a id="link4" href="mailto:david@example.com" class="btn-link">Contact Me</a>
+            </div>
+        </div>
+
+        <div id="settingsPanel" class="settings-panel">
+            <h3>Customization Menu</h3>
+            
+            <div class="settings-section-title">Identity</div>
+            <div class="form-group">
+                <label for="inputName">Username / Name</label>
+                <input type="text" id="inputName" value="David Kalas">
+            </div>
+            <div class="form-group">
+                <label for="inputTitle">Role / Title</label>
+                <input type="text" id="inputTitle" value="TV">
+            </div>
+            <div class="form-group">
+                <label for="inputFile">Upload Profile Image</label>
+                <input type="file" id="inputFile" accept="image/*">
+            </div>
+
+            <div class="settings-section-title">Edit Navigation Links (Text | URL)</div>
+            
+            <div class="form-group">
+                <label>Button 1</label>
+                <div class="link-row">
+                    <input type="text" id="btn1Text" value="About Me">
+                    <input type="text" id="btn1Url" value="#about">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Button 2</label>
+                <div class="link-row">
+                    <input type="text" id="btn2Text" value="Portfolio">
+                    <input type="text" id="btn2Url" value="#portfolio">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Button 3</label>
+                <div class="link-row">
+                    <input type="text" id="btn3Text" value="Website">
+                    <input type="text" id="btn3Url" value="https://example.com">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Button 4</label>
+                <div class="link-row">
+                    <input type="text" id="btn4Text" value="Contact Me">
+                    <input type="text" id="btn4Url" value="mailto:david@example.com">
+                </div>
+            </div>
+
+            <div class="panel-buttons">
+                <button class="btn-action btn-save" onclick="saveChanges()">Save Changes</button>
+                <button class="btn-action btn-close" onclick="toggleSettings()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const panel = document.getElementById('settingsPanel');
+
+        function toggleSettings() {
+            panel.classList.toggle('open');
+        }
+
+        function saveChanges() {
+            // 1. Update Profile Information
+            const newName = document.getElementById('inputName').value;
+            const newTitle = document.getElementById('inputTitle').value;
+            const fileInput = document.getElementById('inputFile');
+
+            if(newName.trim() !== "") document.getElementById('profileName').innerText = newName;
+            if(newTitle.trim() !== "") document.getElementById('profileTitle').innerText = newTitle;
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profileImage').src = e.target.result;
+                }
+                reader.readAsDataURL(fileInput.files[0]);
+            }
+
+            // 2. Update Links Content and URL Targets Dynamically
+            for (let i = 1; i <= 4; i++) {
+                const textValue = document.getElementById(`btn${i}Text`).value;
+                const urlValue = document.getElementById(`btn${i}Url`).value;
+                const linkElement = document.getElementById(`link${i}`);
+
+                if (textValue.trim() !== "") linkElement.innerText = textValue;
+                if (urlValue.trim() !== "") linkElement.href = urlValue;
+            }
+
+            // Close the panel drawer 
+            toggleSettings();
+        }
+    </script>
+</body>
+</html>
